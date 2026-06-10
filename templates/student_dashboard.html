@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+{% block body_class %}student-page{% endblock %}
+{% block content %}
+<div class="mb-4 page-title">
+    <h1>Student Dashboard</h1>
+    <p class="text-muted">Welcome {{name}}</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100 section-shell">
+            <div class="card-body">
+                <div class="stat-icon">JD</div>
+                <h5 class="card-title">View Jobs</h5>
+                <p class="card-text text-muted">Search jobs and apply with your resume.</p>
+                <a href="/view_jobs" class="btn btn-primary">Open Jobs</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100 section-shell">
+            <div class="card-body">
+                <div class="stat-icon">MA</div>
+                <h5 class="card-title">My Applications</h5>
+                <p class="card-text text-muted">Track your application status.</p>
+                <a href="/my_applications" class="btn btn-outline-primary">View Applications</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

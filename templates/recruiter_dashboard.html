@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Recruiter Dashboard{% endblock %}
+{% block body_class %}recruiter-page{% endblock %}
+{% block content %}
+<div class="mb-4 page-title">
+    <h1>Recruiter Dashboard</h1>
+    <p class="text-muted">Welcome {{name}}</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100 section-shell">
+            <div class="card-body">
+                <div class="stat-icon">PJ</div>
+                <h5 class="card-title">Post Job</h5>
+                <p class="card-text text-muted">Create a new opening for students.</p>
+                <a href="/post_job" class="btn btn-primary">Post Job</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100 section-shell">
+            <div class="card-body">
+                <div class="stat-icon">AP</div>
+                <h5 class="card-title">View Applicants</h5>
+                <p class="card-text text-muted">Review resumes and update statuses.</p>
+                <a href="/view_applicants" class="btn btn-outline-primary">Open Applicants</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

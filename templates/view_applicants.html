@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Applicants{% endblock %}
+{% block body_class %}applicants-page{% endblock %}
+{% block content %}
+<div class="page-title mb-4">
+    <h2>Applicants</h2>
+    <p class="text-muted mb-0">Review resumes and update each candidate status.</p>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover align-middle bg-white shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Application ID</th>
+                <th>Student</th>
+                <th>Job</th>
+                <th>Status</th>
+                <th>Resume</th>
+                <th>Update</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in data %}
+            <tr>
+                <td>{{row[0]}}</td>
+                <td>{{row[1]}}</td>
+                <td>{{row[2]}}</td>
+                <td><span class="badge bg-primary">{{row[3]}}</span></td>
+                <td>
+                    {% if row[4] %}
+                        <a href="/download_resume/{{row[4]}}" class="btn btn-sm btn-outline-secondary">Download</a>
+                    {% else %}
+                        <span class="text-muted">No resume</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <form method="POST" action="/update_status/{{row[0]}}" class="d-flex gap-2">
+                        <select name="status" class="form-select form-select-sm">
+                            <option value="Applied" {% if row[3] == 'Applied' %}selected{% endif %}>Applied</option>
+                            <option value="Shortlisted" {% if row[3] == 'Shortlisted' %}selected{% endif %}>Shortlisted</option>
+                            <option value="Interview" {% if row[3] == 'Interview' %}selected{% endif %}>Interview</option>
+                            <option value="Selected" {% if row[3] == 'Selected' %}selected{% endif %}>Selected</option>
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-success">Save</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="text-center text-muted">No applicants yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

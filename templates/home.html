@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Job Portal{% endblock %}
+{% block body_class %}home-page{% endblock %}
+{% block content %}
+<section class="hero-panel">
+    <div class="hero-copy">
+        <p class="fw-bold text-uppercase mb-3">Career opportunities for students</p>
+        <h1 class="mb-4">Student Job Portal</h1>
+        <p class="lead text-muted mb-4">Find jobs, apply with your resume, and track your hiring journey from one clean dashboard.</p>
+        <a href="/register" class="btn btn-primary btn-lg me-2">Register</a>
+        <a href="/login" class="btn btn-outline-light btn-lg">Login</a>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <strong>Search</strong>
+                Jobs by skill
+            </div>
+            <div class="hero-stat">
+                <strong>Apply</strong>
+                Upload resume
+            </div>
+            <div class="hero-stat">
+                <strong>Track</strong>
+                Live status
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}My Applications{% endblock %}
+{% block body_class %}applications-page{% endblock %}
+{% block content %}
+<div class="page-title mb-4">
+    <h2>My Applications</h2>
+    <p class="text-muted mb-0">Watch your application progress in one place.</p>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover align-middle bg-white shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Job</th>
+                <th>Company</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in data %}
+            <tr>
+                <td>{{row[0]}}</td>
+                <td>{{row[1]}}</td>
+                <td><span class="badge bg-primary">{{row[2]}}</span></td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="3" class="text-center text-muted">You have not applied for any jobs yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
